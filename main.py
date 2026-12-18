@@ -30,7 +30,7 @@ DEFAULT_OUTPUT = "/output/entry.txt"
 
 def validate(line: str) -> None:
     """Raise ValueError unless the line satisfies every contest rule."""
-    if not line:
+    if not line or not line.strip():
         raise ValueError("line is empty")
     if len(line) > MAX_CHARS:
         raise ValueError(f"line is {len(line)} chars, limit is {MAX_CHARS}")
